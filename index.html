@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eef1e8">
+    <meta name="description" content="Простой список задач с сохранением в браузере.">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="board">
+      <header class="board-header">
+        <span class="brand-mark" aria-hidden="true"><span class="check-mark"></span></span>
+        <h1>Список задач</h1>
+        <div class="progress-summary">
+          <p id="progress-text" aria-live="polite">0 из 0 выполнено</p>
+          <progress id="progress-bar" aria-label="Доля выполненных задач" value="0" max="100"></progress>
+        </div>
+      </header>
+
+      <section class="task-panel" aria-label="Задачи">
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">Название новой задачи</label>
+          <input id="task-input" name="task" placeholder="Что нужно сделать?" required maxlength="200" autocomplete="off">
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Добавить</button>
+        </form>
+
+        <div class="task-filters" id="task-filters" role="group" aria-label="Фильтр задач">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="active" aria-pressed="false">Активные</button>
+          <button type="button" data-filter="completed" aria-pressed="false">Выполненные</button>
+        </div>
+
+        <ul class="task-list" id="task-list" role="list" aria-label="Список задач"></ul>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true"><span class="empty-paper"></span></span>
+          <p id="empty-text">Список пока пуст</p>
+        </div>
+      </section>
+
+      <p class="storage-note" id="storage-note" role="status">Задачи сохраняются в этом браузере.</p>
+    </main>
+
+    <template id="task-template">
+      <li class="task-row">
+        <label class="task-label">
+          <input class="visually-hidden task-checkbox" type="checkbox">
+          <span class="task-box" aria-hidden="true"><span class="check-mark"></span></span>
+          <span class="task-title"></span>
+        </label>
+        <button class="delete-button" type="button" title="Удалить задачу"><span class="trash-icon" aria-hidden="true"></span></button>
+      </li>
+    </template>
+  </body>
+</html>
